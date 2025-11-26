@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 40px 0;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Calculator Section */
+        .calculator-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .calculator-section h2 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .conversion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .conversion-item {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .conversion-item label {
+            color: #333;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+        }
+
+        input[type="number"] {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        input[type="number"]::placeholder {
+            color: #999;
+        }
+
+        button {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 0.95rem;
+            min-height: 20px;
+            word-break: break-word;
+        }
+
+        /* Info Section */
+        .info-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .info-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .info-section h3 {
+            color: #764ba2;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .info-section p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .info-section ul {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        .info-section li {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .formula-list {
+            background: #f8f9ff;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .formula-list li {
+            font-family: 'Courier New', monospace;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .temp-unit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .temp-unit {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .temp-unit h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .temp-unit p {
+            color: #555;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .conversion-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .calculator-section {
+                padding: 20px;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            nav a {
+                font-size: 0.9rem;
+                padding: 6px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1>🌡️ Temperature Converter</h1>
+            <p>Convert between Celsius, Fahrenheit, and Kelvin instantly</p>
+            <nav>
+                <a href="#calculator">Calculator</a>
+                <a href="#conversion-info">How It Works</a>
+                <a href="#units">Temperature Units</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Calculator Section -->
+        <div class="calculator-section" id="calculator">
+            <h2>Quick Converter</h2>
+            <div class="conversion-grid">
+                <!-- Celsius to Kelvin -->
+                <div class="conversion-item">
+                    <label for="Celtokel">Celsius → Kelvin</label>
+                    <div class="input-group">
+                        <input type="number" id="Celtokel" placeholder="Enter Celsius value" step="0.01">
+                        <button onclick="celtokel()">Convert</button>
+                    </div>
+                    <div class="result" id="Celtokel_"></div>
+                </div>
+
+                <!-- Kelvin to Celsius -->
+                <div class="conversion-item">
+                    <label for="Keltocel">Kelvin → Celsius</label>
+                    <div class="input-group">
+                        <input type="number" id="Keltocel" placeholder="Enter Kelvin value" step="0.01">
+                        <button onclick="keltocel()">Convert</button>
+                    </div>
+                    <div class="result" id="Keltocel_"></div>
+                </div>
+
+                <!-- Fahrenheit to Celsius -->
+                <div class="conversion-item">
+                    <label for="Fahtocel">Fahrenheit → Celsius</label>
+                    <div class="input-group">
+                        <input type="number" id="Fahtocel" placeholder="Enter Fahrenheit value" step="0.01">
+                        <button onclick="fahtocel()">Convert</button>
+                    </div>
+                    <div class="result" id="Fahtocel_"></div>
+                </div>
+
+                <!-- Celsius to Fahrenheit -->
+                <div class="conversion-item">
+                    <label for="Celtofah">Celsius → Fahrenheit</label>
+                    <div class="input-group">
+                        <input type="number" id="Celtofah" placeholder="Enter Celsius value" step="0.01">
+                        <button onclick="celtofah()">Convert</button>
+                    </div>
+                    <div class="result" id="Celtofah_"></div>
+                </div>
+
+                <!-- Fahrenheit to Kelvin -->
+                <div class="conversion-item">
+                    <label for="Fahtokel">Fahrenheit → Kelvin</label>
+                    <div class="input-group">
+                        <input type="number" id="Fahtokel" placeholder="Enter Fahrenheit value" step="0.01">
+                        <button onclick="fahtokel()">Convert</button>
+                    </div>
+                    <div class="result" id="Fahtokel_"></div>
+                </div>
+
+                <!-- Kelvin to Fahrenheit -->
+                <div class="conversion-item">
+                    <label for="Keltofah">Kelvin → Fahrenheit</label>
+                    <div class="input-group">
+                        <input type="number" id="Keltofah" placeholder="Enter Kelvin value" step="0.01">
+                        <button onclick="keltofah()">Convert</button>
+                    </div>
+                    <div class="result" id="Keltofah_"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Information Section -->
+        <div class="info-section" id="conversion-info">
+            <h2>📚 About Temperature Conversion</h2>
+            <p>Temperature conversion is the process of changing the value of temperature from one unit to another. We
+                measure temperature on scales like Kelvin, Celsius, and Fahrenheit. Each scale has its own reference
+                points for the freezing and boiling points of water:</p>
+
+            <ul>
+                <li><strong>Kelvin Scale:</strong> Freezing point: 273.15K, Boiling point: 373.15K</li>
+                <li><strong>Fahrenheit Scale:</strong> Freezing point: 32°F, Boiling point: 212°F</li>
+                <li><strong>Celsius Scale:</strong> Freezing point: 0°C, Boiling point: 100°C</li>
+            </ul>
+
+            <h3>Conversion Formulas</h3>
+            <ul class="formula-list">
+                <li>Celsius to Kelvin: <strong>K = C + 273.15</strong></li>
+                <li>Kelvin to Celsius: <strong>C = K - 273.15</strong></li>
+                <li>Fahrenheit to Celsius: <strong>C = (F - 32) × 5/9</strong></li>
+                <li>Celsius to Fahrenheit: <strong>F = C × 9/5 + 32</strong></li>
+                <li>Fahrenheit to Kelvin: <strong>K = (F - 32) × 5/9 + 273.15</strong></li>
+                <li>Kelvin to Fahrenheit: <strong>F = (K - 273.15) × 9/5 + 32</strong></li>
+            </ul>
+
+            <h2 id="units">🌡️ Temperature Units Explained</h2>
+            <p>There are three main temperature scales used around the world. Each has its own history, applications,
+                and reference points.</p>
+
+            <div class="temp-unit-grid">
+                <div class="temp-unit">
+                    <h4>❄️ Celsius (°C)</h4>
+                    <p>Invented in 1742 by Swedish astronomer Anders Celsius, the Celsius scale is based on the freezing
+                        point of water (0°C) and the boiling point (100°C). It's the most widely used temperature scale
+                        in everyday life. Normal human body temperature is approximately 37°C.</p>
+                </div>
+
+                <div class="temp-unit">
+                    <h4>🔥 Fahrenheit (°F)</h4>
+                    <p>Developed by Daniel Gabriel Fahrenheit, this scale is primarily used in the United States. It has
+                        the freezing point of water at 32°F and the boiling point at 212°F. Normal human body
+                        temperature is approximately 98.6°F. The scale was historically based on the freezing point of a
+                        salt-water solution.</p>
+                </div>
+
+                <div class="temp-unit">
+                    <h4>⚛️ Kelvin (K)</h4>
+                    <p>Kelvin is the SI (International System of Units) standard for temperature measurement. Named
+                        after physicist William Thomson, 1st Baron Kelvin, it starts at absolute zero (0K = -273.15°C).
+                        Unlike Celsius and Fahrenheit, Kelvin doesn't use the degree symbol. It's essential in
+                        scientific and engineering applications.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Temperature Converter | Built by Jeeva with ❤️ for easy temperature conversions</p>
+    </footer>
+    <script>
+        function celtokel() {
+            let celsius = parseFloat(document.getElementById("Celtokel").value);
+            if (isNaN(celsius)) {
+                document.getElementById("Celtokel_").innerHTML = 'Please enter a valid number';
+                return;
+            }
+            let kelvin = celsius + 273.15;
+            document.getElementById("Celtokel_").innerHTML = `<strong>${celsius}°C = ${kelvin.toFixed(2)} K</strong>`;
+        }
+
+        function keltocel() {
+            let kelvin = parseFloat(document.getElementById("Keltocel").value);
+            if (isNaN(kelvin)) {
+                document.getElementById("Keltocel_").innerHTML = 'Please enter a valid number';
+                return;
+            }
+            let celsius = kelvin - 273.15;
+            document.getElementById("Keltocel_").innerHTML = `<strong>${kelvin} K = ${celsius.toFixed(2)}°C</strong>`;
+        }
+
+        function fahtocel() {
+            let fahrenheit = parseFloat(document.getElementById("Fahtocel").value);
+            if (isNaN(fahrenheit)) {
+                document.getElementById("Fahtocel_").innerHTML = 'Please enter a valid number';
+                return;
+            }
+            let celsius = (fahrenheit - 32) * 5 / 9;
+            document.getElementById("Fahtocel_").innerHTML = `<strong>${fahrenheit}°F = ${celsius.toFixed(2)}°C</strong>`;
+        }
+
+        function celtofah() {
+            let celsius = parseFloat(document.getElementById("Celtofah").value);
+            if (isNaN(celsius)) {
+                document.getElementById("Celtofah_").innerHTML = 'Please enter a valid number';
+                return;
+            }
+            let fahrenheit = (celsius * 9 / 5) + 32;
+            document.getElementById("Celtofah_").innerHTML = `<strong>${celsius}°C = ${fahrenheit.toFixed(2)}°F</strong>`;
+        }
+
+        function fahtokel() {
+            let fahrenheit = parseFloat(document.getElementById("Fahtokel").value);
+            if (isNaN(fahrenheit)) {
+                document.getElementById("Fahtokel_").innerHTML = 'Please enter a valid number';
+                return;
+            }
+            let kelvin = (fahrenheit - 32) * 5 / 9 + 273.15;
+            document.getElementById("Fahtokel_").innerHTML = `<strong>${fahrenheit}°F = ${kelvin.toFixed(2)} K</strong>`;
+        }
+
+        function keltofah() {
+            let kelvin = parseFloat(document.getElementById("Keltofah").value);
+            if (isNaN(kelvin)) {
+                document.getElementById("Keltofah_").innerHTML = 'Please enter a valid number';
+                return;
+            }
+            let fahrenheit = (kelvin - 273.15) * 9 / 5 + 32;
+            document.getElementById("Keltofah_").innerHTML = `<strong>${kelvin} K = ${fahrenheit.toFixed(2)}°F</strong>`;
+        }
+
+        // Allow Enter key to trigger conversion
+        document.addEventListener('DOMContentLoaded', function () {
+            const inputs = document.querySelectorAll('input[type="number"]');
+            inputs.forEach(input => {
+                input.addEventListener('keypress', function (e) {
+                    if (e.key === 'Enter') {
+                        this.nextElementSibling.click();
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+
+</html>
